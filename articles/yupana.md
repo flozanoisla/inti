@@ -1,7 +1,7 @@
 # Yupana
 
 Yupana es una heramienta interactiva que permite el análisis y gráfica
-de datos basados en diseños experimentales (Table @ref(tab:modules)).
+de datos basados en diseños experimentales ([Table 1](#tbl-modules)).
 
 Yupana permite:
 
@@ -12,10 +12,10 @@ Yupana permite:
 - Gráfica de los resultados
 - Análisis multivariados
 
-[![](https://flavjack.github.io/inti/img/youtube.png "demo")](https://www.youtube.com/playlist?list=PLSQMdOu57lj9sTx5Dbff9O0g6KCU4pwCQ)
+[![](https://inkaverse.com/img/youtube.png "demo")](https://www.youtube.com/playlist?list=PLSQMdOu57lj9sTx5Dbff9O0g6KCU4pwCQ)
 demo
 
-[![](https://flavjack.github.io/inti/img/yupana.png "yupana")](https://inkaverse.shinyapps.io/yupana/)
+[![](https://inkaverse.com/img/yupana.png "yupana")](https://inkaverse.shinyapps.io/yupana/)
 Yupana
 
 ## Base de datos
@@ -43,13 +43,13 @@ Tener en cuenta algunas consideraciones:
 | Graphics | Incluye dos sub módulos (1) Plots, gráfico de las variables exportadas en la hoja de cálculo. (2) Gsheet, para visualizar la hoja con la tabla del gráfico y modificar los parámetros |
 | Multivariate | Incluye tres sub módulos (1) PCA, selección de la variables para resumen de los datos y análisis de componentes principales. (2) HCPC, Análisis de cluster de los individuos. (3) CORR, correlación de las variables numéricas de la base de datos |
 
-Módulos de la aplicación Yupana {.table .caption-top}
+Table 1: Módulos de la aplicación Yupana
 
 ## Graphics
 
 Los parámetros de los gráficos generados en la app pueden ser guardadas
-en hojas de cálculo de google y luego pueden ser cargadas (Table
-@ref(tab:param)).
+en hojas de cálculo de google y luego pueden ser cargadas
+([Table 2](#tbl-param)).
 
 ### Opciones de gráfico
 
@@ -72,43 +72,44 @@ en hojas de cálculo de google y luego pueden ser cargadas (Table
 | dimensions | Dimensión de la imagen en centímetros (`largo*alto*dpi`) | `texto manual` |
 | opt | Agregar capas adicionales. e.g. coord_flip(), theme_minimal() | `texto manual` |
 
-Lista de argumentos, descripción y opciones para la generación de
-gráficos en la aplicación Yupana {.table .caption-top}
-
 Nota: Opciones basadas en la función:
 [`plot_smr()`](https://inkaverse.com/reference/plot_smr.md)
+
+Table 2: Lista de argumentos, descripción y opciones para la generación
+de gráficos en la aplicación Yupana
 
 #### Argumentos y valores
 
 ![](files/graph-table.png)
 
-Parámetros en `{arguments}` y `{values}` para la generación de gráficos
-en la aplicación Yupana.
+Figure 1: Parámetros en `{arguments}` y `{values}` para la generación de
+gráficos en la aplicación Yupana.
 
 ![](files/graph-figure.png)
 
-Figura basada en los `{arguments}` y `{values}` de la tabla anterior.
+Figure 2: Figura basada en los `{arguments}` y `{values}` de la tabla
+anterior.
 
 La apliación por defecto genera un gama de colores `{colors}` en una
 escala de grises. Los colores pueden ser modificados de forma manual por
 sus nombres en ingles o usando los valores `HEX`. En este caso se cambió
-la escala de grises por los colores verde (green) y rojo (red) (Figure
-@ref(fig:tparam), @ref(fig:plot)).
+la escala de grises por los colores verde (green) y rojo (red)
+([Figure 1](#fig-tparam), [Figure 2](#fig-plot)).
 
 ### Incluir nuevas capas `opt`
 
 Yupana a partir de la versión 0.2.0 permite la inclusión de capas
 adicionales a los gráficos. Puedes incluir dicha información en `opt` de
-los `{arguments}` (Figure @ref(fig:opt), @ref(fig:topt)).
+los `{arguments}` ([Figure 3](#fig-opt), [Figure 4](#fig-topt)).
 
 Puedes incluir diversas capas descritas para el paquete `ggplot2`.
 
-![](files/graph-figure.png)
+![](files/graph-figure-grid.png)
 
-Gráfico con la inclusión de la capa
+Figure 3: Gráfico con la inclusión de la capa
 [`facet_grid()`](https://ggplot2.tidyverse.org/reference/facet_grid.html)
 
 ![](files/graph-table-grid.png)
 
-Inclusión de `facet_grid(tratamiento ~ .)` en `opt` de los `{arguments}`
-en Yupana.
+Figure 4: Inclusión de `facet_grid(tratamiento ~ .)` en `opt` de los
+`{arguments}` en Yupana.

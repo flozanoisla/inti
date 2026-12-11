@@ -1,5 +1,5 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>https://inkaverse.com/dev/LICENSE-text.html</loc></url>
+<url><loc>https://inkaverse.com/dev/articles/apps.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/DoE-1_DCA.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/DoE-1_RCBD.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/DoE-2_AUG.html</loc></url>
@@ -8,7 +8,6 @@
 <url><loc>https://inkaverse.com/dev/articles/DoE-2_SPLIT.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/DoE-3_DCA.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/DoE-3_RCBD.html</loc></url>
-<url><loc>https://inkaverse.com/dev/articles/apps.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/heritability.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/index.html</loc></url>
 <url><loc>https://inkaverse.com/dev/articles/policy.html</loc></url>
@@ -17,21 +16,24 @@
 <url><loc>https://inkaverse.com/dev/articles/yupana.html</loc></url>
 <url><loc>https://inkaverse.com/dev/authors.html</loc></url>
 <url><loc>https://inkaverse.com/dev/index.html</loc></url>
+<url><loc>https://inkaverse.com/dev/LICENSE-text.html</loc></url>
 <url><loc>https://inkaverse.com/dev/news/index.html</loc></url>
-<url><loc>https://inkaverse.com/dev/reference/H2cal.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/design_augmented.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/design_noreps.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/design_repblock.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/design_split.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/design_split_rcbd.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/footnotes.html</loc></url>
+<url><loc>https://inkaverse.com/dev/reference/H2cal.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/include_pdf.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/include_table.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/index.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/mean_comparison.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/met.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/metamorphosis.html</loc></url>
+<url><loc>https://inkaverse.com/dev/reference/outliers_remove.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/plot_augmented_design.html</loc></url>
+<url><loc>https://inkaverse.com/dev/reference/plot_diag.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/plot_diagnostic.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/plot_raw.html</loc></url>
 <url><loc>https://inkaverse.com/dev/reference/plot_smr.html</loc></url>

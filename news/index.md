@@ -1,6 +1,61 @@
 # Changelog
 
+## inti 0.7.6
+
+- Fix `met` documentation: yield is dry matter yield in g/m^2, not kg/ha
+
+### Breaking changes
+
+- `shiny`, `ggplot2`, `dplyr`, `tidyr` and `tibble` moved from `Depends`
+  to `Imports`. [`library(inti)`](https://inkaverse.com/) no longer
+  attaches them; load them explicitly
+  (e.g. [`library(ggplot2)`](https://ggplot2.tidyverse.org)) if your
+  scripts use their functions directly. The pipe `%>%` is still exported
+  by `inti`
+
+### Improvements
+
+- Design functions
+  ([`design_repblock()`](https://inkaverse.com/reference/design_repblock.md),
+  [`design_split_rcbd()`](https://inkaverse.com/reference/design_split_rcbd.md),
+  [`design_augmented()`](https://inkaverse.com/reference/design_augmented.md),
+  [`design_noreps()`](https://inkaverse.com/reference/design_noreps.md))
+  no longer modify the user’s global random number generator: the `seed`
+  is applied locally and the previous RNG state is restored on exit.
+  `design_noreps(seed = NULL)` no longer resets the RNG
+- [`tarpuy()`](https://inkaverse.com/reference/tarpuy.md) and
+  [`yupana()`](https://inkaverse.com/reference/yupana.md) gain a `port`
+  argument (default `1221`, the port registered for Google sign-in), so
+  the apps can run on another port if 1221 is busy
+- YUPANA app explicitly attaches `shiny`
+- TARPUY is much faster: workbook metadata is read once per action,
+  sheets are reordered in one request, the sheet catalog reads only
+  header rows and the generated fieldbook is not downloaded again
+- TARPUY has a new interface: navigation with numbered steps, a workbook
+  bar shared by all modules, a redesigned Intro and a cleaner Mobile
+  module; the redundant Fieldbook Preview was removed
+- TARPUY interface available in Spanish, Portuguese and English
+- TARPUY Sketch styles: palettes (Inti, Campo, Pastel, Andina, Gris),
+  plots as simple, separated parcels, furrows, plants or Petri dishes,
+  and white, soil or lab background
+- TARPUY navigation: each page has its own icon with its step number,
+  and the selected page is highlighted with the Sandstone theme colours
+- TARPUY workbook bar: “New sheet” is disabled while a link is present,
+  so a second workbook is never created by mistake; a clear button
+  empties the link box and links that are not Google Sheets are flagged
+- Fix TARPUY JavaScript errors on page scroll and on start-up
+
+### Internal
+
+- Update GitHub Actions workflows (R-CMD-check and pkgdown) to
+  `r-lib/actions@v2`, `actions/checkout@v4` and current runners; add
+  Quarto setup
+- Use `TRUE`/`FALSE` instead of `T`/`F`
+- Remove leftover commented debugging code
+
 ## inti 0.7.5
+
+CRAN release: 2026-09-30
 
 - Update H2Cal() faster calculations and new diagnostic plot
 - Update Vignettes
@@ -189,7 +244,7 @@ CRAN release: 2023-10-27
   - change params: template ==\> theme
   - reference-doc: style_rticle.docx
 - Tarpuy
-  - Field book design allows different number of rows\
+  - Field book design allows different number of rows  
   - Design without replication (observation plots) ==\>
     [`design_noreps()`](https://inkaverse.com/reference/design_noreps.md)
   - Fix traits name order
@@ -351,7 +406,7 @@ CRAN release: 2021-12-10
 - *Package*
   - [`H2cal()`](https://inkaverse.com/reference/H2cal.md): BLUEs from
     H2cal may be wrong if other fixed effects in the model
-    ([\#10](https://github.com/Flavjack/inti/issues/10)).
+    ([\#10](https://github.com/flozanoisla/inti/issues/10)).
     - Thanks Jim Holland ([@ncsumaize](https://github.com/ncsumaize))
       for the suggestion to improve the function.
   - New functions: `gdoc2rmd()`, `table2rmd()`, `figure2rmd()`
