@@ -323,12 +323,16 @@ rticle <- function(file = "render2rticle.md",
   
   author_idx <- which(nchar(trimws(md_raw)) > 0 & seq_along(md_raw) > title_idx)[1]
   
-  md_raw[author_idx] <- gsub(
-    "([[:alpha:]\\.])([0-9]{1,2}(?:,[0-9]{1,2})*\\\\?\\*?)",
-    "\\1^\\2^",
-    md_raw[author_idx],
-    perl = TRUE
-  )
+  # no tocar imagenes, referencias de imagen ni encabezados (ej. ![][image1])
+  if (!is.na(author_idx) &&
+      !grepl("^\\s*(!\\[|\\[image[0-9]+\\]|#)", md_raw[author_idx])) {
+    md_raw[author_idx] <- gsub(
+      "([[:alpha:]\\.])([0-9]{1,2}(?:,[0-9]{1,2})*\\\\?\\*?)",
+      "\\1^\\2^",
+      md_raw[author_idx],
+      perl = TRUE
+    )
+  }
   md_raw <- gsub("^([0-9]{1,2})([[:alpha:]])", "^\\1^ \\2", md_raw, perl = TRUE)
   
   # captions de tablas/figuras: agrega ": " despues del link
