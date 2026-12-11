@@ -1,4 +1,4 @@
-# inti (development version)
+# inti 0.7.6
 
 - Fix `met` documentation: yield is dry matter yield in g/m^2, not kg/ha
 
@@ -11,6 +11,13 @@
 - Design functions (`design_repblock()`, `design_split_rcbd()`, `design_augmented()`, `design_noreps()`) no longer modify the user's global random number generator: the `seed` is applied locally and the previous RNG state is restored on exit. `design_noreps(seed = NULL)` no longer resets the RNG
 - `tarpuy()` and `yupana()` gain a `port` argument (default `1221`, the port registered for Google sign-in), so the apps can run on another port if 1221 is busy
 - YUPANA app explicitly attaches `shiny`
+- TARPUY is much faster: workbook metadata is read once per action, sheets are reordered in one request, the sheet catalog reads only header rows and the generated fieldbook is not downloaded again
+- TARPUY has a new interface: navigation with numbered steps, a workbook bar shared by all modules, a redesigned Intro and a cleaner Mobile module; the redundant Fieldbook Preview was removed
+- TARPUY interface available in Spanish, Portuguese and English
+- TARPUY Sketch styles: palettes (Inti, Campo, Pastel, Andina, Gris), plots as simple, separated parcels, furrows, plants or Petri dishes, and white, soil or lab background
+- TARPUY navigation: each page has its own icon with its step number, and the selected page is highlighted with the Sandstone theme colours
+- TARPUY workbook bar: "New sheet" is disabled while a link is present, so a second workbook is never created by mistake; a clear button empties the link box and links that are not Google Sheets are flagged
+- Fix TARPUY JavaScript errors on page scroll and on start-up
 
 ## Internal
 
