@@ -15,14 +15,12 @@ Planning an experiment follows a reproducible routine:
 6.  **Export to Field Book app:** Generate field-ready sheets with trait
     parameters.
 
-``` r
-
-# Install packages and dependencies
-
-library(inti)
-library(dplyr)
-library(huito)
-```
+\
+`# Install packages and dependencies`\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`inti`](https://inkaverse.com/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`huito`](https://huito.inkaverse.com/)`)`
 
 ## Designs with Three Factors
 
@@ -35,31 +33,29 @@ Recommended for multi-factor experiments under homogeneous conditions,
 such as temperature-, salinity-, and genotype-controlled germination
 assays in growth chambers.
 
-``` r
-
-# 1. Define factors: Salinity levels, incubation temperatures, and genotypes
-factors <- list(
-  NaCl = c("0", "50"),
-  Temp = c("20", "25"),
-  Genotype = c("G1", "G2")
-)
-
-# 2. Generate factorial CRD layout
-design <- design_repblock(
-  nfactors = 3,
-  factors = factors,
-  type = "crd",
-  rep = 4,
-  zigzag = TRUE,
-  seed = 2026
-)
-
-# Fieldbook preview
-fb <- design$fieldbook 
-
-fb %>%
-  knitr::kable(caption = "Factorial CRD Fieldbook preview")
-```
+\
+`# 1. Define factors: Salinity levels, incubation temperatures, and genotypes`\
+`factors`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`  NaCl ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"0"``, ``"50"``)``,`\
+`  Temp ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"20"``, ``"25"``)``,`\
+`  Genotype ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"G1"``, ``"G2"``)`\
+`)`\
+\
+`# 2. Generate factorial CRD layout`\
+`design`` ``<-`` `[`design_repblock`](https://inkaverse.com/reference/design_repblock.md)`(`\
+`  nfactors ``=`` ``3``,`\
+`  factors ``=`` ``factors``,`\
+`  type ``=`` ``"crd"``,`\
+`  rep ``=`` ``4``,`\
+`  zigzag ``=`` ``TRUE``,`\
+`  seed ``=`` ``2026`\
+`)`\
+\
+`# Fieldbook preview`\
+`fb`` ``<-`` ``design``$``fieldbook`` `\
+\
+`fb`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  ``knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``caption ``=`` ``"Factorial CRD Fieldbook preview"``)`
 
 | qrcode         | plots | ntreat | NaCl | Temp | Genotype | sort | rep | rows | cols | design |
 |:---------------|------:|-------:|:-----|:-----|:---------|-----:|----:|-----:|-----:|:-------|
@@ -98,16 +94,14 @@ fb %>%
 
 Factorial CRD Fieldbook preview {.table .caption-top}
 
-``` r
-
-
-# Spatial layout visualization
-tarpuy_plotdesign(
-  data = design,
-  factor = "NaCl",
-  fill = c("plots", "Temp", "Genotype")
-)
-```
+\
+\
+`# Spatial layout visualization`\
+[`tarpuy_plotdesign`](https://inkaverse.com/reference/tarpuy_plotdesign.md)`(`\
+`  data ``=`` ``design``,`\
+`  factor ``=`` ``"NaCl"``,`\
+`  fill ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"plots"``, ``"Temp"``, ``"Genotype"``)`\
+`)`
 
 ![](DoE-3_DCA_files/figure-html/unnamed-chunk-2-1.png)
 
@@ -125,104 +119,98 @@ allowing automatic generation of labels for every experimental plot.
 
 Load package and import fonts.
 
-``` r
-
-font <- c("Permanent Marker", "Tillana", "Courgette")
-
-huito_fonts(font)
-```
+\
+`font`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Permanent Marker"``, ``"Tillana"``, ``"Courgette"``)`\
+\
+[`huito_fonts`](https://huito.inkaverse.com/reference/huito_fonts.html)`(``font``)`
 
 > You can find more fonts in <https://fonts.google.com/>
 
 ## Label design
 
-``` r
-
-label <- fb %>%
-  label_layout(
-    size = c(5.2, 10)
-    ,
-    border_color = "#5C0000"
-    ,
-    border_width = 1.5
-  ) %>%
-  include_image(
-    value = "files/inkaverse.png"
-    ,
-    size = c(1.3, 1.5)
-    ,
-    position = c(0.8, 9.1)
-  )  %>%
-  include_text(
-    value = "plots"
-    ,
-    position = c(4.2, 9.1)
-    ,
-    size = 20
-    ,
-    color = "black"
-    ,
-    fontface = "bold"
-    ,
-    font = font[1]
-  )  %>%
-  include_image(value = "https://huito.inkaverse.com/img/scale.pdf"
-                ,
-                size = c(5, 1)
-                ,
-                position = c(2.6, 7.7)) %>%
-  include_barcode(value = "qrcode"
-                  ,
-                  size = c(5, 5)
-                  ,
-                  position = c(2.6, 4.7)) %>%
-  include_text(
-    value = "Genotype"
-    ,
-    position = c(2.6, 2)
-    ,
-    size = 12
-    ,
-    prefix = "Genotype: "
-    ,
-    color = "blue"
-    ,
-    font = font[2]
-    , 
-    fontface = "bold"
-  )  %>%
-    include_text(
-    value = "NaCl"
-    ,
-    position = c(2.6, 1.5)
-    ,
-    size = 12
-    ,
-    prefix = "salinity: "
-    ,
-    color = "red"
-    ,
-    font = font[2]
-    , 
-    fontface = "bold"
-  ) |> 
-  include_image(value = "https://huito.inkaverse.com/img/scale.pdf"
-                ,
-                size = c(5, 1)
-                ,
-                position = c(2.6, 0.6)) 
-```
+\
+`label`` ``<-`` ``fb`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`label_layout`](https://huito.inkaverse.com/reference/label_layout.html)`(`\
+`    size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5.2``, ``10``)`\
+`    ,`\
+`    border_color ``=`` ``"#5C0000"`\
+`    ,`\
+`    border_width ``=`` ``1.5`\
+`  ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_image`](https://huito.inkaverse.com/reference/include_image.html)`(`\
+`    value ``=`` ``"files/inkaverse.png"`\
+`    ,`\
+`    size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1.3``, ``1.5``)`\
+`    ,`\
+`    position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.8``, ``9.1``)`\
+`  ``)``  `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(`\
+`    value ``=`` ``"plots"`\
+`    ,`\
+`    position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4.2``, ``9.1``)`\
+`    ,`\
+`    size ``=`` ``20`\
+`    ,`\
+`    color ``=`` ``"black"`\
+`    ,`\
+`    fontface ``=`` ``"bold"`\
+`    ,`\
+`    font ``=`` ``font``[``1``]`\
+`  ``)``  `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_image`](https://huito.inkaverse.com/reference/include_image.html)`(``value ``=`` ``"https://huito.inkaverse.com/img/scale.pdf"`\
+`                ,`\
+`                size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5``, ``1``)`\
+`                ,`\
+`                position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.6``, ``7.7``)``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_barcode`](https://huito.inkaverse.com/reference/include_barcode.html)`(``value ``=`` ``"qrcode"`\
+`                  ,`\
+`                  size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5``, ``5``)`\
+`                  ,`\
+`                  position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.6``, ``4.7``)``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(`\
+`    value ``=`` ``"Genotype"`\
+`    ,`\
+`    position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.6``, ``2``)`\
+`    ,`\
+`    size ``=`` ``12`\
+`    ,`\
+`    prefix ``=`` ``"Genotype: "`\
+`    ,`\
+`    color ``=`` ``"blue"`\
+`    ,`\
+`    font ``=`` ``font``[``2``]`\
+`    , `\
+`    fontface ``=`` ``"bold"`\
+`  ``)``  `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`    `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(`\
+`    value ``=`` ``"NaCl"`\
+`    ,`\
+`    position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.6``, ``1.5``)`\
+`    ,`\
+`    size ``=`` ``12`\
+`    ,`\
+`    prefix ``=`` ``"salinity: "`\
+`    ,`\
+`    color ``=`` ``"red"`\
+`    ,`\
+`    font ``=`` ``font``[``2``]`\
+`    , `\
+`    fontface ``=`` ``"bold"`\
+`  ``)`` ``|>`` `\
+`  `[`include_image`](https://huito.inkaverse.com/reference/include_image.html)`(``value ``=`` ``"https://huito.inkaverse.com/img/scale.pdf"`\
+`                ,`\
+`                size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5``, ``1``)`\
+`                ,`\
+`                position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.6``, ``0.6``)``)`` `
 
 ### Label preview
 
 The preview mode `label_print(mode = "preview")` generate a example of
 the label design from a random row of the data set.
 
-``` r
-
-label %>% 
-  label_print(mode = "preview")
-```
+\
+`label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
+`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.html)`(``mode ``=`` ``"preview"``)`
 
 ![](DoE-3_DCA_files/figure-html/unnamed-chunk-5-1.png)
 
@@ -231,10 +219,8 @@ label %>%
 If you want generate the complete labels list, change:
 `label_print(mode = "complete")`.
 
-``` r
-
-label %>% 
-  label_print(mode = "complete"
-              , filename = "vertical-DCA-3"
-              , nlabels = 12)
-```
+\
+`label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
+`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.html)`(``mode ``=`` ``"complete"`\
+`              , filename ``=`` ``"vertical-DCA-3"`\
+`              , nlabels ``=`` ``12``)`

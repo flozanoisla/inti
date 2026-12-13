@@ -1,6 +1,6 @@
 Package: inti
 Title: Tools and Statistical Procedures in Plant Science
-Version: 0.7.6
+Version: 0.7.5
 Description: Part of the 'inkaverse' project, 'inti' provides tools and
     statistical procedures for plant science and experimental design. It
     supports researchers in experiment planning and data collection
@@ -53,4 +53,4 @@ LazyData: true
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 SystemRequirements: pandoc
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
