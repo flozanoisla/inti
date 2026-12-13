@@ -1,3 +1,5 @@
+# inti (development version)
+
 # inti 0.7.6
 
 - Fix `met` documentation: yield is dry matter yield in g/m^2, not kg/ha
