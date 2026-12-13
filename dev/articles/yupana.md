@@ -15,7 +15,7 @@ Yupana permite:
 [![](https://inkaverse.com/img/youtube.png "demo")](https://www.youtube.com/playlist?list=PLSQMdOu57lj9sTx5Dbff9O0g6KCU4pwCQ)
 demo
 
-[![](https://inkaverse.com/img/yupana.png "yupana")](https://inkaverse.shinyapps.io/yupana/)
+[![](https://inkaverse.com/img/yupana.png "yupana")](https://inkaverse-yupana.share.connect.posit.cloud/)
 Yupana
 
 ## Base de datos

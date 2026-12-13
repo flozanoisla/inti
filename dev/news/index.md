@@ -2,6 +2,11 @@
 
 ## inti (development version)
 
+- TARPUY and YUPANA apps moved from shinyapps.io to Posit Connect Cloud:
+  links updated in the apps, vignettes and documentation to
+  <https://inkaverse-tarpuy.share.connect.posit.cloud/> and
+  <https://inkaverse-yupana.share.connect.posit.cloud/>
+
 ## inti 0.7.6
 
 CRAN release: 2026-12-13
