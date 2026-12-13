@@ -2,7 +2,7 @@
 # Tarpuy ------------------------------------------------------------------
 # -------------------------------------------------------------------------
 #> open https://inkaverse.com/
-#> open https://inkaverse.shinyapps.io/tarpuy/
+#> open https://inkaverse-tarpuy.share.connect.posit.cloud/
 #> author .: Flavio Lozano-Isla (lozanoisla.com)
 #> date .: 2026-08-05
 # -------------------------------------------------------------------------
@@ -205,7 +205,7 @@ navbarPage(
       meta_social(
         title = "Tarpuy",
         description = "Tarpuy: Easy way to create fieldbook experimental designs.",
-        url = "https://inkaverse.shinyapps.io/tarpuy/",
+        url = "https://inkaverse-tarpuy.share.connect.posit.cloud/",
         image = "https://inkaverse.com/img/tarpuy.png",
         image_alt = "inkaverse.com"
       ),
@@ -288,7 +288,7 @@ navbarPage(
             class = "tarpuy-steps-list",
             tags$li(`data-i18n` = "rec.1", HTML("Si tu hoja ya tiene datos, guarda una versión antes: <em>Archivo › Historial de versiones › Asignar nombre a la versión actual</em>.")),
             tags$li(`data-i18n` = "rec.2", HTML("Usa un libro de campo por experimento. Oculta las pestañas que no uses (clic derecho › Ocultar hoja).")),
-            tags$li(`data-i18n` = "rec.3", HTML('Para analizar los datos usa <a href="https://inkaverse.shinyapps.io/yupana/" target="_blank">Yupana</a>.'))
+            tags$li(`data-i18n` = "rec.3", HTML('Para analizar los datos usa <a href="https://inkaverse-yupana.share.connect.posit.cloud/" target="_blank">Yupana</a>.'))
           )
         )
       ),
@@ -297,7 +297,7 @@ navbarPage(
         class = "tarpuy-tools",
         tarpuy_tool_link("https://www.youtube.com/playlist?list=PLSQMdOu57lj8XTyH5KUN9h-VL5TAEsaBC",
                          "https://inkaverse.com/img/youtube.png", "Demo", height = 40),
-        tarpuy_tool_link("https://inkaverse.shinyapps.io/yupana/",
+        tarpuy_tool_link("https://inkaverse-yupana.share.connect.posit.cloud/",
                          "https://inkaverse.com/img/yupana.png", "Yupana"),
         tarpuy_tool_link("https://huito.inkaverse.com/",
                          "https://huito.inkaverse.com/logo.png", "Huito"),

@@ -75,9 +75,9 @@
       en: "Use one fieldbook per experiment. Hide the tabs you don't use (right click › Hide sheet)."
     },
     "rec.3": {
-      es: 'Para analizar los datos usa <a href="https://inkaverse.shinyapps.io/yupana/" target="_blank">Yupana</a>.',
-      pt: 'Para analisar os dados use o <a href="https://inkaverse.shinyapps.io/yupana/" target="_blank">Yupana</a>.',
-      en: 'To analyse the data use <a href="https://inkaverse.shinyapps.io/yupana/" target="_blank">Yupana</a>.'
+      es: 'Para analizar los datos usa <a href="https://inkaverse-yupana.share.connect.posit.cloud/" target="_blank">Yupana</a>.',
+      pt: 'Para analisar os dados use o <a href="https://inkaverse-yupana.share.connect.posit.cloud/" target="_blank">Yupana</a>.',
+      en: 'To analyse the data use <a href="https://inkaverse-yupana.share.connect.posit.cloud/" target="_blank">Yupana</a>.'
     }
   };
 

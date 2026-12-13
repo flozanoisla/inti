@@ -73,7 +73,7 @@ Ease way to deploy field-book experimental plans.
 
 <div style="display:inline-block; width:32%">
 <p style="text-align:center">
-<a target="_blank" href="https://inkaverse.shinyapps.io/tarpuy/"><img src="https://inkaverse.com/img/tarpuy.png" style="height:80px" title="tarpuy"></a>
+<a target="_blank" href="https://inkaverse-tarpuy.share.connect.posit.cloud/"><img src="https://inkaverse.com/img/tarpuy.png" style="height:80px" title="tarpuy"></a>
 <span style="display:block;"><small>Tarpuy</small></span>
 </p></div>
 
@@ -103,7 +103,7 @@ Data analysis and graphics for experimental designs.
 
 <div style="display:inline-block; width:32%">
 <p style="text-align:center">
-<a target="_blank" href="https://inkaverse.shinyapps.io/yupana/"><img src="https://inkaverse.com/img/yupana.png" style="height:80px" title="yupana"></a>
+<a target="_blank" href="https://inkaverse-yupana.share.connect.posit.cloud/"><img src="https://inkaverse.com/img/yupana.png" style="height:80px" title="yupana"></a>
 <span style="display:block;"><small>Yupana</small></span>
 </p></div>
 
@@ -157,7 +157,7 @@ GerminaR is the first platform base in open source package to calculate and grap
 
 <div style="display:inline-block; width:24%">
 <p style="text-align:center">
-<a target="_blank" href="https://inkaverse.shinyapps.io/germinaquant/"><img src="https://germinar.inkaverse.com/img/GerminaQuant.png" style="height:80px" title="GerminaQuant" alt="GerminaQuant for R"></a>
+<a target="_blank" href="https://inkaverse-germinaquant.share.connect.posit.cloud/"><img src="https://germinar.inkaverse.com/img/GerminaQuant.png" style="height:80px" title="GerminaQuant" alt="GerminaQuant for R"></a>
 <span style="display:block;"><small>GerminaQuant</small></span>
 </p></div>
 

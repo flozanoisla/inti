@@ -35,7 +35,7 @@ demo
 [![](https://lozanoisla.com/img/tools.png "options")](https://inkaverse.com/articles/tarpuy.html)
 options
 
-[![](https://inkaverse.com/img/tarpuy.png "tarpuy")](https://inkaverse.shinyapps.io/tarpuy/)
+[![](https://inkaverse.com/img/tarpuy.png "tarpuy")](https://inkaverse-tarpuy.share.connect.posit.cloud/)
 Tarpuy
 
 ## Yupana
@@ -48,7 +48,7 @@ demo
 [![](https://lozanoisla.com/img/tools.png "options")](https://inkaverse.com/articles/yupana.html)
 options
 
-[![](https://inkaverse.com/img/yupana.png "yupana")](https://inkaverse.shinyapps.io/yupana/)
+[![](https://inkaverse.com/img/yupana.png "yupana")](https://inkaverse-yupana.share.connect.posit.cloud/)
 Yupana
 
 ## Huito
@@ -79,7 +79,7 @@ GerminaR
 Demo
 
 [![GerminaQuant for
-R](https://germinar.inkaverse.com/img/GerminaQuant.png "GerminaQuant")](https://inkaverse.shinyapps.io/germinaquant/)
+R](https://germinar.inkaverse.com/img/GerminaQuant.png "GerminaQuant")](https://inkaverse-germinaquant.share.connect.posit.cloud/)
 GerminaQuant
 
 [![GerminaR](https://pkgdown.r-lib.org/reference/figures/logo.png "GerminaR")](https://germinar.inkaverse.com/)

@@ -15,7 +15,7 @@ Tarpuy permite:
 [![](https://inkaverse.com/img/youtube.png "demo")](https://www.youtube.com/playlist?list=PLSQMdOu57lj8XTyH5KUN9h-VL5TAEsaBC)
 demo
 
-[![](https://inkaverse.com/img/tarpuy.png "tarpuy")](https://inkaverse.shinyapps.io/tarpuy/)
+[![](https://inkaverse.com/img/tarpuy.png "tarpuy")](https://inkaverse-tarpuy.share.connect.posit.cloud/)
 Tarpuy
 
 ## Módulos

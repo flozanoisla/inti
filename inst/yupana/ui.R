@@ -2,7 +2,7 @@
 # Yupana ------------------------------------------------------------------
 # -------------------------------------------------------------------------
 #> open https://inkaverse.com/
-#> open https://inkaverse.shinyapps.io/yupana/
+#> open https://inkaverse-yupana.share.connect.posit.cloud/
 #> author .: Flavio Lozano-Isla (lozanoisla.com)
 #> date .: 2026-06-14
 # -------------------------------------------------------------------------
@@ -285,7 +285,7 @@ navbarPage(
                       meta_social(
                         title = "Yupana",
                         description = "Yupana: platform for statistical data analysis",
-                        url = "https://inkaverse.shinyapps.io/yupana/",
+                        url = "https://inkaverse-yupana.share.connect.posit.cloud/",
                         image = "https://inkaverse.com/img/yupana.png",
                         image_alt = "inkaverse.com"
                       )
@@ -506,7 +506,7 @@ navbarPage(
                                   Al momento de usar la app puedes especificar qué hoja deseas utilizar y la app extrae la información de la hoja indicada.
 
                                   <li>Si deseas crear un diseño experimental que luego puede ser usado de forma rápida en Yupana,
-                                  puedes usar la app Tarpuy: <a href="https://inkaverse.shinyapps.io/tarpuy/">https://inkaverse.shinyapps.io/tarpuy/</a>
+                                  puedes usar la app Tarpuy: <a href="https://inkaverse-tarpuy.share.connect.posit.cloud/">https://inkaverse-tarpuy.share.connect.posit.cloud/</a>
                                   </li>
                                   </ul>
                                       '),
@@ -533,7 +533,7 @@ navbarPage(
               <div id=footer style="width:100%; margin:auto;">
               <div style="display:inline-block; width:100%">
               <p style="text-align:center">
-              <a target="_blank" href="https://inkaverse.shinyapps.io/tarpuy/">
+              <a target="_blank" href="https://inkaverse-tarpuy.share.connect.posit.cloud/">
               <img src="https://inkaverse.com/img/tarpuy.png" style="height:80px" title="tarpuy"></a>
               <span style="display:block;"><small>Tarpuy</small></span>
               </p></div>

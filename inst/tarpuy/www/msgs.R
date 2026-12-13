@@ -2,7 +2,7 @@
 # tarpuy ------------------------------------------------------------------
 # -------------------------------------------------------------------------
 #> open https://inkaverse.com/
-#> open https://inkaverse.shinyapps.io/tarpuy/
+#> open https://inkaverse-tarpuy.share.connect.posit.cloud/
 #> author .: Flavio Lozano-Isla (lozanoisla.com)
 #> date .: 2026-06-14
 # -------------------------------------------------------------------------

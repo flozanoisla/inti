@@ -1,0 +1,13 @@
+name: yupana
+title: yupana
+username: inkaverse
+account: inkaverse
+server: connect.posit.cloud
+hostUrl: https://api.connect.posit.cloud/v1
+appId: 01a271b7-6e73-cf27-0eb7-3e3af244f7f4
+appGuid:
+bundleId:
+url: https://connect.posit.cloud/inkaverse/content/01a271b7-6e73-cf27-0eb7-3e3af244f7f4
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

@@ -95,7 +95,7 @@ Load package and import fonts.
 \
 `font`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Permanent Marker"``, ``"Tillana"``, ``"Courgette"``)`\
 \
-[`huito_fonts`](http://huito.inkaverse.com/reference/huito_fonts.md)`(``font``)`
+[`huito_fonts`](https://huito.inkaverse.com/reference/huito_fonts.html)`(``font``)`
 
 > You can find more fonts in <https://fonts.google.com/>
 
@@ -103,28 +103,28 @@ Load package and import fonts.
 
 \
 `label`` ``<-`` ``fb`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)`  `\
-`  `[`label_layout`](http://huito.inkaverse.com/reference/label_layout.md)`(``size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``10``, ``2.5``)`\
+`  `[`label_layout`](https://huito.inkaverse.com/reference/label_layout.html)`(``size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``10``, ``2.5``)`\
 `               , border_color ``=`` ``"blue"`\
 `               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_image`](http://huito.inkaverse.com/reference/include_image.md)`(`\
+`  `[`include_image`](https://huito.inkaverse.com/reference/include_image.html)`(`\
 `    value ``=`` ``"files/inkaverse.png"`\
 `    , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.1``, ``2.4``)`\
 `    , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1.2``, ``1.25``)`\
 `    ``# , opts = list("image_scale(200)", "image_noise()")`\
 `    ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_barcode`](http://huito.inkaverse.com/reference/include_barcode.md)`(`\
+`  `[`include_barcode`](https://huito.inkaverse.com/reference/include_barcode.html)`(`\
 `     value ``=`` ``"qrcode"`\
 `     , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.5``, ``2.5``)`\
 `     , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``8.2``, ``1.25``)`\
 `     ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_text`](http://huito.inkaverse.com/reference/include_text.md)`(``value ``=`` ``"INKAVERSE"`\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"INKAVERSE"`\
 `               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4.6``, ``2``)`\
 `               , size ``=`` ``20`\
 `               , font ``=`` ``font``[``1``]`\
 `               , fontface ``=`` ``"bold"`\
 `               , color ``=`` ``"red"`\
 `               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_text`](http://huito.inkaverse.com/reference/include_text.md)`(``value ``=`` ``"Fertilization"`\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"Fertilization"`\
 `               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.7``, ``1.2``)`\
 `               , size ``=`` ``12`\
 `               , font ``=`` ``font``[``2``]`\
@@ -133,7 +133,7 @@ Load package and import fonts.
 `               , prefix ``=`` ``"Fertilization: "`\
 `               , fontface ``=`` ``"bold"`\
 `               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`    `[`include_text`](http://huito.inkaverse.com/reference/include_text.md)`(``value ``=`` ``"ntreat"`\
+`    `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"ntreat"`\
 `               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4.5``, ``0.5``)`\
 `               , size ``=`` ``12`\
 `               , color ``=`` ``"#009966"`\
@@ -141,7 +141,7 @@ Load package and import fonts.
 `               , prefix ``=`` ``"Ntreat: "`\
 `               , fontface ``=`` ``"bold"`\
 `               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`include_text`](http://huito.inkaverse.com/reference/include_text.md)`(``value ``=`` ``"plots"`\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"plots"`\
 `               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``9.7``, ``1.25``)`\
 `               , angle ``=`` ``90`\
 `               , size ``=`` ``12`\
@@ -157,7 +157,7 @@ the label design from a random row of the data set.
 
 \
 `label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`label_print`](http://huito.inkaverse.com/reference/label_print.md)`(``mode ``=`` ``"preview"``)`
+`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.html)`(``mode ``=`` ``"preview"``)`
 
 ![](DoE-1_RCBD_files/figure-html/unnamed-chunk-5-1.png)
 
@@ -168,6 +168,6 @@ If you want generate the complete labels list, change:
 
 \
 `label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`label_print`](http://huito.inkaverse.com/reference/label_print.md)`(``mode ``=`` ``"complete"`\
+`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.html)`(``mode ``=`` ``"complete"`\
 `              , filename ``=`` ``"horizontal-DBCA-1"`\
 `              , nlabels ``=`` ``12``)`

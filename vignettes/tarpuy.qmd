@@ -45,7 +45,7 @@ Tarpuy permite:
 
 <div style="display:inline-block; width:49%">
 <p style="text-align:center">
-<a target="_blank" href="https://inkaverse.shinyapps.io/tarpuy/"><img src="https://inkaverse.com/img/tarpuy.png" style="height:80px" title="tarpuy"></a>
+<a target="_blank" href="https://inkaverse-tarpuy.share.connect.posit.cloud/"><img src="https://inkaverse.com/img/tarpuy.png" style="height:80px" title="tarpuy"></a>
 <span style="display:block;"><small>Tarpuy</small></span>
 </p></div>
 
