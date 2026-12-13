@@ -2,6 +2,8 @@
 
 ## inti 0.7.6
 
+CRAN release: 2026-12-13
+
 - Fix `met` documentation: yield is dry matter yield in g/m^2, not kg/ha
 
 ### Breaking changes
