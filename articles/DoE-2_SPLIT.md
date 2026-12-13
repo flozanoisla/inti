@@ -15,14 +15,12 @@ Planning an experiment follows a reproducible routine:
 6.  **Export to Field Book app:** Generate field-ready sheets with trait
     parameters.
 
-``` r
-
-# Install packages and dependencies
-
-library(inti)
-library(dplyr)
-library(huito)
-```
+\
+`# Install packages and dependencies`\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`inti`](https://inkaverse.com/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`huito`](https://huito.inkaverse.com/)`)`
 
 ## Designs with Two Factors
 
@@ -36,29 +34,27 @@ experimental units due to management constraints (such as irrigation)
 assigned to main plots, while a second factor (such as commercial quinoa
 varieties) is assigned to sub-plots within each main plot.
 
-``` r
-
-# 1. Define factors: Irrigation regimes (main plots) and commercial quinoa varieties (sub-plots)
-factors <- list(
-  Irrigation = c("Full", "Deficit"),
-  Variety    = c("chulpi", "kancolla", "choclito")
-)
-
-# 2. Generate Split-plot layout: 2 main levels x 3 sub levels x 4 blocks = 24 plots
-design <- design_split(
-  factors = factors,
-  type = "split_rcbd",
-  rep = 4,
-  zigzag = TRUE,
-  seed = 2026
-)
-
-# Fieldbook preview
-fb <- design$fieldbook 
-
-fb %>% 
-  knitr::kable(caption = "Split-plot Fieldbook preview")
-```
+\
+`# 1. Define factors: Irrigation regimes (main plots) and commercial quinoa varieties (sub-plots)`\
+`factors`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`  Irrigation ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Full"``, ``"Deficit"``)``,`\
+`  Variety    ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"chulpi"``, ``"kancolla"``, ``"choclito"``)`\
+`)`\
+\
+`# 2. Generate Split-plot layout: 2 main levels x 3 sub levels x 4 blocks = 24 plots`\
+`design`` ``<-`` `[`design_split`](https://inkaverse.com/reference/design_split.md)`(`\
+`  factors ``=`` ``factors``,`\
+`  type ``=`` ``"split_rcbd"``,`\
+`  rep ``=`` ``4``,`\
+`  zigzag ``=`` ``TRUE``,`\
+`  seed ``=`` ``2026`\
+`)`\
+\
+`# Fieldbook preview`\
+`fb`` ``<-`` ``design``$``fieldbook`` `\
+\
+`fb`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
+`  ``knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``caption ``=`` ``"Split-plot Fieldbook preview"``)`
 
 | qrcode | plots | ntreat | Irrigation | Variety | wp_sp | block | sort | rows | cols | design |
 |:---|---:|---:|:---|:---|:---|---:|---:|---:|---:|:---|
@@ -89,16 +85,14 @@ fb %>%
 
 Split-plot Fieldbook preview {.table .caption-top}
 
-``` r
-
-
-# Field layout visualization
-tarpuy_plotdesign(
-  data = design,
-  factor = "Irrigation",
-  fill = c("plots", "Variety")
-)
-```
+\
+\
+`# Field layout visualization`\
+[`tarpuy_plotdesign`](https://inkaverse.com/reference/tarpuy_plotdesign.md)`(`\
+`  data ``=`` ``design``,`\
+`  factor ``=`` ``"Irrigation"``,`\
+`  fill ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"plots"``, ``"Variety"``)`\
+`)`
 
 ![](DoE-2_SPLIT_files/figure-html/unnamed-chunk-2-1.png)
 
@@ -116,79 +110,73 @@ allowing automatic generation of labels for every experimental plot.
 
 Load package and import fonts.
 
-``` r
-
-font <- c("Permanent Marker", "Tillana", "Courgette")
-
-huito_fonts(font)
-```
+\
+`font`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Permanent Marker"``, ``"Tillana"``, ``"Courgette"``)`\
+\
+[`huito_fonts`](https://huito.inkaverse.com/reference/huito_fonts.html)`(``font``)`
 
 > You can find more fonts in <https://fonts.google.com/>
 
 ## Label design
 
-``` r
-
-label <- fb %>%  
-  label_layout(size = c(10, 2.5)
-               , border_color = "blue"
-               ) %>%
-  include_image(
-    value = "files/inkaverse.png"
-    , size = c(2.1, 2.4)
-    , position = c(1.2, 1.25)
-    # , opts = list("image_scale(200)", "image_noise()")
-    ) %>%
-  include_barcode(
-     value = "qrcode"
-     , size = c(2.5, 2.5)
-     , position = c(8.2, 1.25)
-     ) %>%
-  include_text(value = "INKAVERSE"
-               , position = c(4.6, 2)
-               , size = 20
-               , font = font[1]
-               , fontface = "bold"
-               , color = "red"
-               ) %>%
-  include_text(value = "Irrigation"
-               , position = c(2.4, 1.2)
-               , size = 12
-               , opts = list(hjust = 0.0, vjust = 0.0)
-               , font = font[2]
-               , color = "black"
-               , prefix = "Irrigation: "
-               , fontface = "bold"
-               ) %>%
-    include_text(value = "Variety"
-               , position = c(2.4, 0.5)
-               , opts = list(hjust = 0.0, vjust = 0.0) 
-               , size = 12
-               , color = "#009966"
-               , font = font[2]
-               , prefix = "Variety: "
-               , fontface = "bold"
-               ) %>% 
-  include_text(value = "plots"
-               , position = c(9.7, 1.25)
-               , angle = 90
-               , size = 12
-               , color = "brown"
-               , font = font[3]
-               , prefix = "Plot: "
-               ) 
-```
+\
+`label`` ``<-`` ``fb`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)`  `\
+`  `[`label_layout`](https://huito.inkaverse.com/reference/label_layout.html)`(``size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``10``, ``2.5``)`\
+`               , border_color ``=`` ``"blue"`\
+`               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_image`](https://huito.inkaverse.com/reference/include_image.html)`(`\
+`    value ``=`` ``"files/inkaverse.png"`\
+`    , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.1``, ``2.4``)`\
+`    , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1.2``, ``1.25``)`\
+`    ``# , opts = list("image_scale(200)", "image_noise()")`\
+`    ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_barcode`](https://huito.inkaverse.com/reference/include_barcode.html)`(`\
+`     value ``=`` ``"qrcode"`\
+`     , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.5``, ``2.5``)`\
+`     , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``8.2``, ``1.25``)`\
+`     ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"INKAVERSE"`\
+`               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4.6``, ``2``)`\
+`               , size ``=`` ``20`\
+`               , font ``=`` ``font``[``1``]`\
+`               , fontface ``=`` ``"bold"`\
+`               , color ``=`` ``"red"`\
+`               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"Irrigation"`\
+`               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.4``, ``1.2``)`\
+`               , size ``=`` ``12`\
+`               , opts ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``hjust ``=`` ``0.0``, vjust ``=`` ``0.0``)`\
+`               , font ``=`` ``font``[``2``]`\
+`               , color ``=`` ``"black"`\
+`               , prefix ``=`` ``"Irrigation: "`\
+`               , fontface ``=`` ``"bold"`\
+`               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`    `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"Variety"`\
+`               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.4``, ``0.5``)`\
+`               , opts ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``hjust ``=`` ``0.0``, vjust ``=`` ``0.0``)`` `\
+`               , size ``=`` ``12`\
+`               , color ``=`` ``"#009966"`\
+`               , font ``=`` ``font``[``2``]`\
+`               , prefix ``=`` ``"Variety: "`\
+`               , fontface ``=`` ``"bold"`\
+`               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
+`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.html)`(``value ``=`` ``"plots"`\
+`               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``9.7``, ``1.25``)`\
+`               , angle ``=`` ``90`\
+`               , size ``=`` ``12`\
+`               , color ``=`` ``"brown"`\
+`               , font ``=`` ``font``[``3``]`\
+`               , prefix ``=`` ``"Plot: "`\
+`               ``)`` `
 
 ### Label preview
 
 The preview mode `label_print(mode = "preview")` generate a example of
 the label design from a random row of the data set.
 
-``` r
-
-label %>% 
-  label_print(mode = "preview")
-```
+\
+`label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
+`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.html)`(``mode ``=`` ``"preview"``)`
 
 ![](DoE-2_SPLIT_files/figure-html/unnamed-chunk-5-1.png)
 
@@ -197,10 +185,8 @@ label %>%
 If you want generate the complete labels list, change:
 `label_print(mode = "complete")`.
 
-``` r
-
-label %>% 
-  label_print(mode = "complete"
-              , filename = "horizontal-split"
-              , nlabels = 12)
-```
+\
+`label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
+`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.html)`(``mode ``=`` ``"complete"`\
+`              , filename ``=`` ``"horizontal-split"`\
+`              , nlabels ``=`` ``12``)`

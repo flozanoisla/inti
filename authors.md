@@ -23,17 +23,17 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/flozanoisla/inti/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/flozanoisla/inti/blob/HEAD/inst/CITATION)
 
 Lozano-Isla F, Diaz-Saucedo Y, Baldera-Chapoñan V, Kistner M, QuipoLab,
 Inkaverse (2026). *inti: Tools and Statistical Procedures in Plant
-Science*. R package version 0.7.6,
+Science*. R package version 0.7.5,
 <https://CRAN.R-project.org/package=inti>.
 
-    @Manual{inti,
-      title = {inti: Tools and Statistical Procedures in Plant Science},
-      author = {Flavio Lozano-Isla and Yoel Diaz-Saucedo and Victor-Hugo Baldera-Chapoñan and María Belén Kistner and {QuipoLab} and {Inkaverse}},
-      year = {2026},
-      note = {R package version 0.7.6},
-      url = {https://CRAN.R-project.org/package=inti},
-    }
+@Manual{inti,\
+  title = {inti: Tools and Statistical Procedures in Plant Science},\
+  author = {Flavio Lozano-Isla and Yoel Diaz-Saucedo and Victor-Hugo Baldera-Chapoñan and María Belén Kistner and {QuipoLab} and {Inkaverse}},\
+  year = {2026},\
+  note = {R package version 0.7.5},\
+  url = {https://CRAN.R-project.org/package=inti},\
+}
